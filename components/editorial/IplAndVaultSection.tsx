@@ -374,9 +374,9 @@ export function IplAndVaultSection() {
             </div>
           </div>
 
-          {/* Trophy Vault — 6 Matted Museum Plates */}
+          {/* Trophy Vault — Infinite Rotating Grayscale-to-Color Gallery */}
           <div id="trophies" className="pt-20">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <p className="font-editorial italic font-semibold text-lg text-[#E4332A]">
                   The Player Who Completed Cricket
@@ -386,46 +386,65 @@ export function IplAndVaultSection() {
                 </h2>
               </div>
               <p className="text-sm text-[#57534E] max-w-sm">
-                Every major ICC honour plus back-to-back IPL championships.
-                Click any plate for full provenance.
+                Hover any trophy to pause &amp; reveal in full color. Click any
+                plate for full provenance.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {TROPHY_VAULT.map((trophy, idx) => (
-                <button
-                  key={trophy.id}
-                  type="button"
-                  onClick={() => setActiveTrophy(trophy)}
-                  className="group text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#17376F]"
-                >
-                  <div className="vk-frame-red w-full shadow-[0_18px_45px_rgba(23,55,111,0.1)] mb-4">
-                    <div className="relative aspect-[4/3.1] overflow-hidden bg-[#17376F] editorial-grain">
-                      <img
-                        src={trophy.url}
-                        alt={`${trophy.title} (${trophy.year})`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
+            <div className="relative -mx-5 md:-mx-10 overflow-hidden py-8">
+              {/* Soft Left & Right Edge Fades */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 md:w-28 z-20 bg-gradient-to-r from-[#ECE8DC] via-[#ECE8DC]/70 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 md:w-28 z-20 bg-gradient-to-l from-[#ECE8DC] via-[#ECE8DC]/70 to-transparent"
+              />
+
+              <div className="animate-vk-trophy-scroll items-center">
+                {[0, 1].map((copyIdx) => (
+                  <div
+                    key={copyIdx}
+                    aria-hidden={copyIdx === 1}
+                    className="flex items-center gap-6 pr-6 shrink-0"
+                  >
+                    {TROPHY_VAULT.map((trophy) => (
+                      <button
+                        key={`${copyIdx}-${trophy.id}`}
+                        type="button"
+                        tabIndex={copyIdx === 1 ? -1 : 0}
+                        onClick={() => setActiveTrophy(trophy)}
+                        className="group relative w-[275px] h-[380px] md:w-[345px] md:h-[455px] rounded-2xl overflow-hidden shrink-0 text-left cursor-pointer border border-[#17376F]/15 shadow-[0_18px_42px_rgba(12,24,48,0.16)] grayscale hover:grayscale-0 focus-visible:grayscale-0 hover:scale-[1.045] focus-visible:scale-[1.045] hover:z-30 hover:shadow-[0_28px_65px_rgba(12,24,48,0.32)] transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-[#17376F]"
+                      >
+                        <img
+                          src={trophy.url}
+                          alt={`${trophy.title} (${trophy.year})`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+
+                        {/* Subtle moody rest veil that lifts completely on hover */}
+                        <div className="absolute inset-0 bg-black/22 group-hover:bg-transparent group-focus-visible:bg-transparent transition-colors duration-400" />
+
+                        {/* Slide-up Frosted Caption Overlay (hidden at rest, appears on hover) */}
+                        <div className="absolute inset-x-0 bottom-0 h-[56%] p-5 md:p-6 flex flex-col justify-end z-20 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-350 ease-out pointer-events-none">
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/58 to-transparent backdrop-blur-[3px] -z-10 [mask-image:linear-gradient(to_top,black_55%,transparent_100%)]" />
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EFEE32] tabular-nums mb-1">
+                            {trophy.year} · {trophy.editionCount}
+                          </span>
+                          <h3 className="text-white text-xl md:text-2xl font-bold leading-tight">
+                            {trophy.title}
+                          </h3>
+                          <p className="text-white/80 text-xs md:text-sm leading-relaxed mt-2 line-clamp-3">
+                            {trophy.summary}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                  <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#E4332A] tabular-nums">
-                    <span>
-                      Plate 0{idx + 1} · {trophy.year}
-                    </span>
-                    <span className="text-[#17376F]">{trophy.editionCount}</span>
-                  </div>
-                  <h3 className="font-display font-black text-3xl md:text-4xl uppercase text-[#17376F] group-hover:text-[#E4332A] transition-colors leading-none mt-2">
-                    {trophy.title}
-                  </h3>
-                  <p className="font-editorial italic text-sm text-[#57534E] mt-1">
-                    {trophy.venueOrOpponent}
-                  </p>
-                  <p className="text-sm text-[#000000]/80 leading-relaxed mt-2 line-clamp-3">
-                    {trophy.summary}
-                  </p>
-                </button>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

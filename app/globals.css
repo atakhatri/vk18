@@ -133,6 +133,28 @@ body {
   animation: vk-marquee 26s linear infinite;
 }
 
+/* Infinite rotating Trophy Vault carousel */
+@keyframes vk-trophy-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vk-trophy-scroll {
+  display: flex;
+  width: max-content;
+  animation: vk-trophy-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-vk-trophy-scroll:hover,
+.animate-vk-trophy-scroll:focus-within {
+  animation-play-state: paused;
+}
+
 /* Custom editorial scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
@@ -151,7 +173,8 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-vk-marquee {
+  .animate-vk-marquee,
+  .animate-vk-trophy-scroll {
     animation: none;
   }
   *,
